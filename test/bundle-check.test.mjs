@@ -110,6 +110,7 @@ test("bundle --check names a broken game.json on one line, still checks the othe
     fs.appendFileSync(path.join(dir, "docs", "play", "mines.html"), "<!-- edited by hand -->\n");
     for (const [name, body, message] of [
       ["zz-broken", '{"ports":', /^games\/zz-broken\/game\.json is not valid JSON: /],
+      ["zz-multiline", '{\n  "ports": {\n    "web": x\n  }\n}', /^games\/zz-multiline\/game\.json is not valid JSON: .*\\n/],
       ["zz-noports", "{}", /^games\/zz-noports\/game\.json has no "ports" object$/],
     ]) {
       fs.mkdirSync(path.join(dir, "games", name));

@@ -94,7 +94,8 @@ export function bundleAll(rootDir = root, { check = false } = {}) {
       ({ dir, meta } = loadGame(rootDir, g));
     } catch (e) {
       // One line naming the game.json, then the next game: its play page may exist, so it is not an orphan.
-      console.error(e.message);
+      // JSON.parse quotes the source around the error, line breaks included: keep it on one line.
+      console.error(e.message.replace(/\r\n|\r|\n/g, "\\n"));
       built.add("docs/play/" + g + ".html");
       failed = true;
       continue;
