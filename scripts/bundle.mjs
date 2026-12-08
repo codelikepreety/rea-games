@@ -89,7 +89,16 @@ export function bundleAll(rootDir = root, { check = false } = {}) {
   const stale = [];
   const built = new Set();
   for (const g of listGames(rootDir)) {
-    const { dir, meta } = loadGame(rootDir, g);
+    let dir, meta;
+    try {
+      ({ dir, meta } = loadGame(rootDir, g));
+    } catch (e) {
+      // One line naming the game.json, then the next game: its play page may exist, so it is not an orphan.
+      console.error(e.message);
+      built.add("docs/play/" + g + ".html");
+      failed = true;
+      continue;
+    }
     const play = Object.values(meta.ports).find((p) => p.play)?.play;
     if (!play) continue;
     const htmlPath = path.join(dir, play);
