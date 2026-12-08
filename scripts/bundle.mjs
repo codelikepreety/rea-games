@@ -156,7 +156,8 @@ function main() {
     if (stale.length) console.log("run: node scripts/bundle.mjs to rebuild");
     for (const page of orphans) console.log("orphan " + page);
     if (orphans.length) console.log("no game builds these pages: delete them");
-    if (!stale.length && !orphans.length && !failed) console.log("all play pages up to date");
+    // After an error the page it names was not checked, so the line only speaks for the others.
+    if (!stale.length && !orphans.length) console.log(failed ? "all other play pages up to date" : "all play pages up to date");
   }
   if (failed || stale.length || orphans.length) process.exit(1);
 }
